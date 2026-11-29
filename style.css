@@ -49,7 +49,7 @@ footer{color:var(--muted);font-size:12px;padding-top:20px}
 .card.on .cover .t{position:absolute;left:12px;right:12px;top:38%;text-align:center;font-size:15px;line-height:1.12;letter-spacing:.01em}
 
 /* v4: телефон прежде всего, шапка лекции */
-.shelf{grid-template-columns:repeat(2,1fr);gap:16px}
+.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(min-width:640px){.shelf{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}}
 .hero h1{font-size:clamp(30px,10vw,72px);overflow-wrap:normal}
 .lhead{max-width:560px;margin:0 auto;padding:36px 4px 28px}
@@ -65,9 +65,10 @@ footer{color:var(--muted);font-size:12px;padding-top:20px}
 .tags{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
 .tags li{font:500 11px/1 Montserrat,sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 9px}
 
-.card.on.fog .cover{background:#1a2221;border-color:rgba(255,255,255,.16);color:#fff}
-.card.on.fog .cover .no{color:rgba(255,255,255,.6)}
-.card.on.fog .cover .t{top:30%;font-size:13px}
-.card.on.fog .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 80% 0,rgba(159,176,173,.3),transparent 70%)}
-.card.on.fog .cover .ph{opacity:.9}
+.card.on.fog .cover{background:#182120;border-color:rgba(255,255,255,.16);container-type:inline-size}
+.card.on.fog .cover .no{position:relative;z-index:1}
+.card.on.fog .cover .t{z-index:1;left:6px;right:6px;font-size:clamp(8px,9cqw,15px)}
+.card.on.fog .cover .ph{inset:0;width:100%;height:100%;object-fit:cover;mask-image:linear-gradient(transparent 43%,#000 54%)}
+.card.on.fog h2{font-size:clamp(10px,3.5vw,15px);text-wrap:balance;overflow-wrap:anywhere}
 .bar.fog span{white-space:normal;text-align:right}
+.lhead.fog h1{font-size:clamp(20px,7vw,46px)}
