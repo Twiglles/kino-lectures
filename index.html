@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Киношные лекции</title><link rel="stylesheet" href="style.css"></head><body>
 <div id="app"></div>
 <script>
-const LECTURES=[{id:"ya-rugayus",title:"Я ругаюсь",meta:"I Swear · 2025",pages:26,poster:"poster.webp",film:"Я ругаюсь",sections:[["Фильм",3],["Актёры",10],["Реальные события",14],["Синдром Туретта",19],["После фильма",25]]}];
+const LECTURES=[{id:"ya-rugayus",title:"Я ругаюсь",meta:"I Swear · 2025",pages:26,poster:"poster.webp",film:"Я ругаюсь",sections:[["Фильм",3],["Актёры",10],["Реальные события",14],["Синдром Туретта",19],["После фильма",25]]},{id:"ubiistvo",title:"Воспоминания об убийстве",titleHtml:"Воспо-<br>минания<br>об убий-<br>стве",meta:"Memories of Murder · 2003",pages:20,poster:"poster.webp",theme:"fog",film:"Воспоминания об убийстве",filmHtml:"Воспо-<br>минания<br>об убий-<br>стве",sections:[["Фильм",3],["Актёры",8],["Реальное дело",12],["После фильма",18]]}];
 const TOTAL=12;
 const LOGO="logo.svg";
 const app=document.getElementById("app");
@@ -12,7 +12,7 @@ function shelf(){
   for(let i=0;i<TOTAL;i++){
     const n=String(i+1).padStart(2,"0"), l=LECTURES[i];
     cards+= l
-     ? `<a class="card on" href="#${l.id}"><div class="cover"><span class="no">${n}</span><span class="t">${l.title}</span>${l.poster?`<img class="ph" src="${l.id}-${l.poster}" alt="" loading="lazy">`:""}</div><h2>${l.title}</h2><small>${l.meta}</small></a>`
+     ? `<a class="card on${l.theme?" "+l.theme:""}" href="#${l.id}"><div class="cover"><span class="no">${n}</span><span class="t">${l.titleHtml||l.title}</span>${l.poster?`<img class="ph" src="${l.id}-${l.poster}" alt="" loading="lazy">`:""}</div><h2>${l.title}</h2><small>${l.meta}</small></a>`
      : `<div class="card off" aria-disabled="true"><div class="cover"><span class="no">${n}</span><span class="t">Скоро</span></div><h2>Лекция ${n}</h2><small>Скоро появится</small></div>`;
   }
   app.innerHTML=`<div class="wrap"><img class="logo" src="${LOGO}" alt="Киношная"><header class="hero"><h1>Киношные<br>лекции</h1><p>Всё, что рассказали на лекциях клуба, собрано здесь. Откройте лекцию и читайте с телефона одним полотном.</p></header><div class="shelf-title">Полка</div><div class="shelf">${cards}</div><footer>Новые лекции появляются на полке после каждого показа.</footer></div>`;
@@ -22,7 +22,7 @@ function lecture(l){
   document.title=l.title+" — Киношные лекции";
   let h="";for(let i=1;i<=l.pages;i++){const n=String(i).padStart(2,"0");h+=`<img src="${l.id}-${n}.webp" width="918" height="1633" alt="${l.title}, страница ${i} из ${l.pages}"${i>2?' loading="lazy"':''}>`}
   const chips=l.sections.map(s=>`<li><button type="button" data-p="${s[1]}">${s[0]}</button></li>`).join("");
-  app.innerHTML=`<div class="bar"><a href="#">← Все лекции</a><span>${l.title}</span></div><header class="lhead"><p class="pre">Лекция о</p><h1>${l.film}</h1><ul>${chips}</ul></header><main class="sheet">${h}</main><div class="end"><a href="#">Вернуться на полку</a></div>`;
+  app.innerHTML=`<div class="bar${l.theme?" "+l.theme:""}"><a href="#">← Все лекции</a><span>${l.title}</span></div><header class="lhead"><p class="pre">Лекция о</p><h1>${l.filmHtml||l.film}</h1><ul>${chips}</ul></header><main class="sheet">${h}</main><div class="end"><a href="#">Вернуться на полку</a></div>`;
   scrollTo(0,0);
   app.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{const im=app.querySelectorAll(".sheet img")[b.dataset.p-1];if(im)im.scrollIntoView({behavior:"smooth",block:"start"})}));
 }

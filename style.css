@@ -64,3 +64,10 @@ footer{color:var(--muted);font-size:12px;padding-top:20px}
 
 .tags{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
 .tags li{font:500 11px/1 Montserrat,sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 9px}
+
+.card.on.fog .cover{background:#1a2221;border-color:rgba(255,255,255,.16);color:#fff}
+.card.on.fog .cover .no{color:rgba(255,255,255,.6)}
+.card.on.fog .cover .t{top:30%;font-size:13px}
+.card.on.fog .cover::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 60% at 80% 0,rgba(159,176,173,.3),transparent 70%)}
+.card.on.fog .cover .ph{opacity:.9}
+.bar.fog span{white-space:normal;text-align:right}
