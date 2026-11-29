@@ -2,7 +2,7 @@
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Киношные лекции</title><link rel="stylesheet" href="style.css?v=2"></head><body>
 <div id="app"></div>
 <script>
-const LECTURES=[{id:"ya-rugayus",title:"Я ругаюсь",meta:"I Swear · 2025",pages:26,poster:"poster.webp",film:"Я ругаюсь",sections:[["Фильм",3],["Актёры",10],["Реальные события",14],["Синдром Туретта",19],["После фильма",25]]},{id:"ubiistvo",title:"Воспоминания об убийстве",titleHtml:"Воспоминания<br>об убийстве",meta:"Memories of Murder · 2003",pages:20,poster:"cover.webp",theme:"fog",film:"Воспоминания об убийстве",sections:[["Фильм",3],["Актёры",8],["Реальное дело",12],["После фильма",18]]}];
+const LECTURES=[{id:"ya-rugayus",title:"Я ругаюсь",meta:"I Swear · 2025",pages:26,poster:"poster.webp",film:"Я ругаюсь",sections:[["Фильм",3],["Актёры",10],["Реальные события",14],["Синдром Туретта",19],["После фильма",25]]},{id:"ubiistvo",title:"Воспоминания об убийстве",titleHtml:"Воспоминания<br>об убийстве",meta:"Memories of Murder · 2003",pages:24,pageVersion:3,poster:"cover.webp",theme:"fog",film:"Воспоминания об убийстве",sections:[["Фильм",3],["Актёры",10],["Реальное дело",15],["После фильма",22]]}];
 const TOTAL=12;
 const LOGO="logo.svg";
 const app=document.getElementById("app");
@@ -20,7 +20,8 @@ function shelf(){
 }
 function lecture(l){
   document.title=l.title+" — Киношные лекции";
-  let h="";for(let i=1;i<=l.pages;i++){const n=String(i).padStart(2,"0");h+=`<img src="${l.id}-${n}.webp" width="918" height="1633" alt="${l.title}, страница ${i} из ${l.pages}"${i>2?' loading="lazy"':''}>`}
+  const pageVersion=l.pageVersion?`?v=${l.pageVersion}`:"";
+  let h="";for(let i=1;i<=l.pages;i++){const n=String(i).padStart(2,"0");h+=`<img src="${l.id}-${n}.webp${pageVersion}" width="918" height="1633" alt="${l.title}, страница ${i} из ${l.pages}"${i>2?' loading="lazy"':''}>`}
   const chips=l.sections.map(s=>`<li><button type="button" data-p="${s[1]}">${s[0]}</button></li>`).join("");
   app.innerHTML=`<div class="bar${l.theme?" "+l.theme:""}"><a href="#">← Все лекции</a><span>${l.title}</span></div><header class="lhead${l.theme?" "+l.theme:""}"><p class="pre">Лекция о</p><h1>${l.titleHtml||l.film}</h1><ul>${chips}</ul></header><main class="sheet">${h}</main><div class="end"><a href="#">Вернуться на полку</a></div>`;
   scrollTo(0,0);
