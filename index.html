@@ -1,8 +1,12 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Киношные лекции</title><link rel="stylesheet" href="style.css?v=2"></head><body>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Киношные лекции</title><link rel="stylesheet" href="style.css?v=3"></head><body>
 <div id="app"></div>
 <script>
-const LECTURES=[{id:"ya-rugayus",title:"Я ругаюсь",meta:"I Swear · 2025",pages:26,poster:"poster.webp",film:"Я ругаюсь",sections:[["Фильм",3],["Актёры",10],["Реальные события",14],["Синдром Туретта",19],["После фильма",25]]},{id:"ubiistvo",title:"Воспоминания об убийстве",titleHtml:"Воспоминания<br>об убийстве",meta:"Memories of Murder · 2003",pages:24,pageVersion:3,poster:"cover.webp",theme:"fog",film:"Воспоминания об убийстве",sections:[["Фильм",3],["Актёры",10],["Реальное дело",15],["После фильма",22]]}];
+const LECTURES=[
+  {id:"ya-rugayus",title:"Я ругаюсь",meta:"I Swear · 2025",pages:26,poster:"poster.webp",film:"Я ругаюсь",sections:[["Фильм",3],["Актёры",10],["Реальные события",14],["Синдром Туретта",19],["После фильма",25]]},
+  {id:"ubiistvo",title:"Воспоминания об убийстве",titleHtml:"Воспоминания<br>об убийстве",meta:"Memories of Murder · 2003",pages:24,pageVersion:3,poster:"cover.webp",theme:"fog",film:"Воспоминания об убийстве",sections:[["Фильм",3],["Актёры",10],["Реальное дело",15],["После фильма",22]]},
+  {id:"petrovy",title:"Петровы в гриппе",titleHtml:"Петровы<br>в гриппе",meta:"Petrov’s Flu · 2021",poster:"cover.webp",theme:"petrovy",reader:"petrovy.html"}
+];
 const TOTAL=12;
 const LOGO="logo.svg";
 const app=document.getElementById("app");
@@ -12,7 +16,7 @@ function shelf(){
   for(let i=0;i<TOTAL;i++){
     const n=String(i+1).padStart(2,"0"), l=LECTURES[i];
     cards+= l
-     ? `<a class="card on${l.theme?" "+l.theme:""}" href="#${l.id}"><div class="cover"><span class="no">${n}</span><span class="t">${l.titleHtml||l.title}</span>${l.poster?`<img class="ph" src="${l.id}-${l.poster}" alt="" loading="lazy">`:""}</div><h2>${l.title}</h2><small>${l.meta}</small></a>`
+     ? `<a class="card on${l.theme?" "+l.theme:""}" href="${l.reader?l.reader+"?from=shelf":"#"+l.id}"><div class="cover"><span class="no">${n}</span><span class="t">${l.titleHtml||l.title}</span>${l.poster?`<img class="ph" src="${l.id}-${l.poster}" alt="" loading="lazy">`:""}</div><h2>${l.title}</h2><small>${l.meta}</small></a>`
      : `<div class="card off" aria-disabled="true"><div class="cover"><span class="no">${n}</span><span class="t">Скоро</span></div><h2>Лекция ${n}</h2><small>Скоро появится</small></div>`;
   }
   app.innerHTML=`<div class="wrap"><img class="logo" src="${LOGO}" alt="Киношная"><header class="hero"><h1>Киношные<br>лекции</h1><p>Всё, что рассказали на лекциях клуба, собрано здесь. Откройте лекцию и читайте с телефона одним полотном.</p></header><div class="shelf-title">Полка</div><div class="shelf">${cards}</div><footer>Новые лекции появляются на полке после каждого показа.</footer></div>`;
@@ -27,7 +31,11 @@ function lecture(l){
   scrollTo(0,0);
   app.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{const im=app.querySelectorAll(".sheet img")[b.dataset.p-1];if(im)im.scrollIntoView({behavior:"smooth",block:"start"})}));
 }
-function route(){const l=LECTURES.find(x=>"#"+x.id===location.hash);l?lecture(l):shelf()}
+function route(){
+  const l=LECTURES.find(x=>"#"+x.id===location.hash);
+  if(l?.reader){location.replace(l.reader);return;}
+  l?lecture(l):shelf();
+}
 addEventListener("hashchange",route);route();
 </script>
 </body></html>
